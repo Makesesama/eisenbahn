@@ -189,5 +189,10 @@ async def main():
         cleanup_gpio()
 
 
-if __name__ == "__main__":
+def run():
+    """Entry point for the console script."""
     asyncio.run(main())
+
+
+if __name__ == "__main__":
+    run()

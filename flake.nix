@@ -28,6 +28,15 @@
         ];
     in
     {
+      packages = eachSystem (system: {
+        server = pkgsFor.${system}.callPackage ./nix/server.nix {
+          python3Packages = pkgsFor.${system}.python312Packages;
+        };
+        default = pkgsFor.${system}.callPackage ./nix/server.nix {
+          python3Packages = pkgsFor.${system}.python312Packages;
+        };
+      });
+
       devShells = eachSystem (system: {
         default = pkgsFor.${system}.mkShell {
           packages = with pkgsFor.${system}; [
